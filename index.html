@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthropic Investment Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --cream: #F5F0E8;
+  --cream-2: #EFE9DE;
+  --cream-3: #E8E1D3;
+  --ink: #141413;
+  --ink-2: #2C2B29;
+  --muted: #6B6862;
+  --muted-2: #908C84;
+  --rule: #1414131A;
+  --rule-2: #14141312;
+  --accent: #1B2A4E;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --maxw: 1280px;
+  --transition: 0.25s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --cream: #141413;
+  --cream-2: #1C1B1A;
+  --cream-3: #242220;
+  --ink: #F5F0E8;
+  --ink-2: #DAD4C8;
+  --muted: #908C84;
+  --muted-2: #6B6862;
+  --rule: #F5F0E81F;
+  --rule-2: #F5F0E812;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ===== READING PROGRESS ===== */
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--ink);
+  z-index: 200;
+  transition: width 0.05s linear;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav-mark {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-mark .glyph {
+  display: inline-block;
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  position: relative;
+}
+.nav-mark .glyph::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  padding: 4px 0;
+  transition: color var(--transition);
+}
+.nav-links a.active { color: var(--ink); }
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -22px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--ink);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav-cta::after { display: none !important; }
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 14px;
+  transition: all var(--transition);
+}
+.theme-toggle:hover { border-color: var(--ink); }
+
+/* ===== HERO ===== */
+.hero {
+  padding: 100px 40px 80px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+.hero-meta-top {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+}
+.hero-side {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  font-weight: 400;
+  padding-bottom: 8px;
+}
+
+/* ===== INTERACTIVE INPUT BAR ===== */
+.calc {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+.calc-inner {
+  background: var(--cream-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 36px;
+  align-items: end;
+}
+.calc-cell { }
+.calc-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.calc-val {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--rule);
+  border-radius: 1px;
+  outline: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px; height: 16px;
+  background: var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.slider::-moz-range-thumb {
+  width: 16px; height: 16px;
+  background: var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+.toggle-group {
+  display: flex;
+  gap: 6px;
+  background: var(--cream);
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+}
+.toggle-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  transition: all var(--transition);
+}
+.toggle-btn.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+.calc-derived {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.calc-derived strong { color: var(--ink); }
+
+/* ===== VERDICT ===== */
+.verdict-strip {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 80px 40px;
+  transition: background var(--transition), color var(--transition);
+}
+[data-theme="dark"] .verdict-strip {
+  background: var(--cream-2);
+  color: var(--ink);
+}
+.verdict-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.verdict-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.verdict-text {
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.verdict-text em { font-style: italic; }
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 120px 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 80px;
+  margin-bottom: 64px;
+  align-items: start;
+}
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 12px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.section-title em { font-style: italic; font-weight: 300; }
+.section-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 80px;
+}
+.section-body-aside {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.section-body-main { max-width: 760px; }
+
+/* ===== TYPE ===== */
+p { font-size: 19px; line-height: 1.6; margin-bottom: 24px; color: var(--ink-2); }
+.lead {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 32px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 56px 0 20px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+ul { list-style: none; margin: 16px 0 28px; }
+ul li {
+  font-size: 18px;
+  color: var(--ink-2);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.55;
+}
+ul li:first-child { border-top: 1px solid var(--rule); }
+strong { font-weight: 600; color: var(--ink); }
+
+/* ===== STATS — animated counters ===== */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 32px 0 40px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.stat-cell {
+  padding: 28px 24px 28px 0;
+  border-right: 1px solid var(--rule);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.stat-cell-val {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-cell-sub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* ===== TAGS / TOOLTIPS ===== */
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: var(--cream-3);
+  color: var(--ink-2);
+  margin-left: 4px;
+  cursor: help;
+  position: relative;
+}
+.tag-verified { background: var(--ink); color: var(--cream); }
+.tag-unverified { background: var(--cream-3); color: var(--muted); border: 1px solid var(--rule); }
+.tag-assumption { background: transparent; color: var(--muted); border: 1px solid var(--ink-2); }
+.tag-judgment { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.tag[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 50;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ===== TABLES ===== */
+.table-wrap { overflow-x: auto; margin: 32px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+thead th {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  vertical-align: top;
+  line-height: 1.5;
+  transition: background var(--transition);
+}
+tbody tr { transition: background var(--transition); }
+tbody tr:hover { background: var(--cream-2); }
+tbody tr:last-child td { border-bottom: none; }
+.mono { font-family: var(--mono); font-size: 14px; }
+.source { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+/* ===== NOTE / CALLOUT ===== */
+.note {
+  background: var(--cream-2);
+  border-left: 2px solid var(--ink);
+  padding: 28px 32px;
+  margin: 32px 0;
+}
+.note-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.note-text { font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+
+.callout {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 40px 44px;
+  margin: 40px 0;
+  border-radius: 4px;
+  transition: background var(--transition), color var(--transition);
+}
+[data-theme="dark"] .callout { background: var(--cream-2); color: var(--ink); }
+.callout-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 0.7;
+}
+.callout-text { font-family: var(--serif); font-size: 22px; line-height: 1.4; }
+.callout-text em { font-style: italic; }
+
+/* ===== SPARRING ===== */
+.sparring {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+}
+.sparring-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sparring-label::after {
+  content: '+';
+  font-size: 16px;
+  transition: transform var(--transition);
+}
+.sparring.open .sparring-label::after { transform: rotate(45deg); }
+.sparring-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  font-weight: 300;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, margin-top 0.4s ease;
+  margin-top: 0;
+}
+.sparring.open .sparring-text {
+  max-height: 400px;
+  margin-top: 8px;
+}
+
+/* ===== SCENARIOS — interactive ===== */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  margin: 40px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.scenario {
+  background: var(--cream);
+  padding: 32px 28px 32px 0;
+  cursor: pointer;
+  transition: background var(--transition);
+  position: relative;
+}
+.scenario:not(:first-child) { padding-left: 28px; }
+.scenario:hover { background: var(--cream-2); }
+.scenario.active { background: var(--cream-2); }
+.scenario.active::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--ink);
+}
+.scenario-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.scenario-val {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.scenario-return {
+  font-family: var(--mono);
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: var(--ink-2);
+}
+.scenario-rows { margin-top: 20px; }
+.scenario-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.scenario-row-label { color: var(--muted); }
+.scenario-row-val { font-family: var(--mono); color: var(--ink); }
+.scenario-assumption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 20px;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, margin-top 0.4s ease;
+}
+.scenario.active .scenario-assumption {
+  max-height: 200px;
+  margin-top: 20px;
+}
+
+/* ===== RISK CARDS — filterable ===== */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+}
+.filter-pill {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+.filter-pill.active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  margin: 24px 0 40px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.card {
+  background: var(--cream);
+  padding: 32px 28px 32px 0;
+  transition: opacity var(--transition), background var(--transition);
+}
+.card:nth-child(2n) { padding-left: 28px; padding-right: 0; }
+.card.dimmed { opacity: 0.25; }
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  gap: 16px;
+}
+.card-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.severity {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.sev-high { color: var(--ink); }
+.sev-high::before { content: '●●● '; }
+.sev-med { color: var(--ink-2); }
+.sev-med::before { content: '●●○ '; }
+.sev-low { color: var(--muted); }
+.sev-low::before { content: '●○○ '; }
+.card-likelihood { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.card-desc { font-size: 16px; color: var(--ink-2); line-height: 1.55; margin-bottom: 16px; }
+.card-mitigation {
+  font-size: 15px;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  line-height: 1.5;
+}
+.card-mitigation strong { color: var(--ink); }
+
+/* ===== PATHWAYS ===== */
+.pathway-list { margin: 40px 0; border-top: 1px solid var(--ink); }
+.pathway {
+  display: grid;
+  grid-template-columns: 1fr 180px 1.4fr;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+  transition: background var(--transition);
+}
+.pathway:hover { background: var(--cream-2); }
+.pathway.recommended { background: var(--cream-2); padding: 32px 24px; margin: 0 -24px; }
+.pathway-name { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+.pathway-status { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+.pathway-desc { font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+
+/* ===== TWO COL ===== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 40px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.two-col-cell { padding: 32px 32px 32px 0; }
+.two-col-cell:first-child { border-right: 1px solid var(--rule); }
+.two-col-cell:last-child { padding-left: 32px; padding-right: 0; }
+.two-col-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* ===== BOTTOM ===== */
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 40px 0; }
+.bottom-cell { padding: 40px 40px 40px 0; }
+.bottom-cell:first-child { border-right: 1px solid var(--rule); }
+.bottom-cell:last-child { padding-left: 40px; padding-right: 0; }
+.bottom-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+.bottom-cell h4 { font-family: var(--serif); font-size: 32px; font-weight: 400; letter-spacing: -0.025em; margin-bottom: 24px; line-height: 1.1; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 80px 40px 60px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  transition: background var(--transition), color var(--transition);
+}
+[data-theme="dark"] .footer { background: var(--cream-2); color: var(--ink-2); }
+.footer-inner { max-width: var(--maxw); margin: 0 auto; }
+.footer-label { letter-spacing: 0.08em; margin-bottom: 20px; font-size: 11px; opacity: 0.85; }
+.footer p { font-family: var(--mono); font-size: 12px; line-height: 1.7; opacity: 0.75; }
+
+/* ===== REVEAL ON SCROLL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; flex-wrap: wrap; gap: 12px; }
+  .nav-links { display: none; }
+  .nav-links.mobile-open { display: flex; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px 60px; }
+  .calc { padding: 0 24px 60px; }
+  .calc-inner { grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; }
+  .verdict-strip { padding: 60px 24px; }
+  .verdict-inner { grid-template-columns: 1fr; gap: 24px; }
+  .verdict-text { font-size: 24px; }
+  .section { padding: 80px 24px; }
+  .section-head, .section-body { grid-template-columns: 1fr; gap: 24px; }
+  .stat-row, .scenario-grid, .card-grid, .two-col, .bottom-grid { grid-template-columns: 1fr; }
+  .stat-cell, .scenario, .card, .two-col-cell, .bottom-cell {
+    padding: 24px 0 !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pathway { grid-template-columns: 1fr; gap: 12px; }
+  .footer { padding: 60px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-mark"><span class="glyph"></span> Private Client Research</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#exec" data-target="exec">Summary</a>
+    <a href="#overview" data-target="overview">Company</a>
+    <a href="#liquidity" data-target="liquidity">Liquidity</a>
+    <a href="#valuation" data-target="valuation">Valuation</a>
+    <a href="#risks" data-target="risks">Risks</a>
+    <a href="#bottom" data-target="bottom">Verdict</a>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">◐</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div>
+    <div class="hero-meta-top">Investment Analysis · May 2026</div>
+    <h1>Anthropic.<br>Should you invest <em>$<span id="heroAmount">50,000</span>?</em></h1>
+  </div>
+  <div class="hero-side">
+    A complete investment analysis for a 69-year-old retiree considering a pre-IPO or IPO position in one of the most aggressively priced private companies in history. <strong>Drag the controls below</strong> to model your own scenario.
+  </div>
+</section>
+
+<!-- ===== INTERACTIVE CALCULATOR ===== -->
+<div class="calc">
+  <div class="calc-inner">
+    <div class="calc-cell">
+      <div class="calc-label"><span>Position</span><span id="positionPct" style="color:var(--ink);">2.5%</span></div>
+      <div class="calc-val">$<span id="positionVal">50,000</span></div>
+      <input type="range" min="5000" max="500000" step="5000" value="50000" class="slider" id="positionSlider">
+    </div>
+    <div class="calc-cell">
+      <div class="calc-label"><span>Portfolio</span></div>
+      <div class="calc-val">$<span id="portfolioVal">2.0</span>M</div>
+      <input type="range" min="500000" max="10000000" step="100000" value="2000000" class="slider" id="portfolioSlider">
+    </div>
+    <div class="calc-cell">
+      <div class="calc-label"><span>Entry Valuation</span></div>
+      <div class="calc-val">$<span id="entryVal">380</span>B</div>
+      <div class="toggle-group" id="entryToggle">
+        <button class="toggle-btn active" data-val="380">Series G</button>
+        <button class="toggle-btn" data-val="900">Reported</button>
+      </div>
+    </div>
+    <div class="calc-cell">
+      <div class="calc-label"><span>Investor Age</span></div>
+      <div class="calc-val"><span id="ageVal">69</span></div>
+      <input type="range" min="40" max="85" step="1" value="69" class="slider" id="ageSlider">
+      <div class="calc-derived">Suggested bonds: <strong><span id="bondsRec">69</span>%</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VERDICT ===== -->
+<div class="verdict-strip">
+  <div class="verdict-inner">
+    <div class="verdict-label">Directional view</div>
+    <div class="verdict-text">
+      The business is exceptional and the AI thesis is real — but at a $<span class="dyn-entry">380</span> billion private valuation, a <span class="dyn-age">69</span>-year-old retiree is being asked to pay a price that prices in near-perfection, accept years of illiquidity, and stack concentrated AI exposure on top of an already AI-heavy portfolio. The question is not whether Anthropic is a great company. It is whether <em>this investor, at this price, at this stage of life</em>, should be the one holding it.
+    </div>
+  </div>
+</div>
+
+<!-- ===== 01 EXEC ===== -->
+<section class="section" id="exec">
+  <div class="section-head">
+    <div class="section-eyebrow">01 — Summary</div>
+    <h2 class="section-title">The opportunity, the tension, and the <em>core question</em>.</h2>
+  </div>
+  <div class="section-body">
+    <div class="section-body-aside">Executive overview</div>
+    <div class="section-body-main">
+      <p class="lead">Anthropic is the fastest-growing enterprise software company in history — from $1B annualized revenue in December 2024 to over $30B by April 2026. A 30x increase in 16 months.</p>
+      <p>Its Claude model line powers AI deployments across Deloitte (470,000 employees), Snowflake, Accenture, and hundreds of enterprise customers. Amazon has committed up to $33 billion; Google up to $40 billion. The business is real, the growth is real, and the AI infrastructure buildout that Anthropic sits at the center of is a generational transition.</p>
+      <p>The tension is this: the investor is <span class="dyn-age">69</span>, retired, living on fixed pension income, with a $<span class="dyn-portfolio">2.0</span>M portfolio. A $<span class="dyn-position">50,000</span> bet on a private company trading at $<span class="dyn-entry">380</span>B means buying into one of the most aggressively priced assets in private market history.</p>
+      <p>The core question this report answers: <strong>Is the Anthropic opportunity appropriate for this investor at this valuation?</strong> The answer is directional, not binary — and it hinges on which pathway, which account type, and what sizing discipline is applied.</p>
+
+      <div class="sparring">
+        <div class="sparring-label">Sparring partner check</div>
+        <div class="sparring-text">"Strongest counterargument: a <span class="dyn-pct">2.5</span>% position is small enough that complete loss is recoverable, and if Anthropic's trajectory continues, opportunity cost of not participating could dwarf downside."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 OVERVIEW ===== -->
+<section class="section" id="overview">
+  <div class="section-head">
+    <div class="section-eyebrow">02 — Company</div>
+    <h2 class="section-title">Anthropic, in <em>numbers and partners</em>.</h2>
+  </div>
+  <div class="section-body">
+    <div class="section-body-aside">Business · Funding · Competitors</div>
+    <div class="section-body-main">
+      <h3>Revenue growth</h3>
+      <div class="stat-row">
+        <div class="stat-cell">
+          <div class="stat-cell-label">Dec 2024 ARR</div>
+          <div class="stat-cell-val" data-count="1" data-suffix="B" data-prefix="$">$0B</div>
+          <div class="stat-cell-sub"><span class="tag tag-verified" data-tip="Confirmed via Anthropic press release">Verified</span></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-cell-label">Feb 2026 ARR</div>
+          <div class="stat-cell-val" data-count="14" data-suffix="B" data-prefix="$">$0B</div>
+          <div class="stat-cell-sub"><span class="tag tag-verified" data-tip="SaaStr sourced">Verified</span></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-cell-label">Apr 2026 ARR</div>
+          <div class="stat-cell-val" data-count="30" data-suffix="B" data-prefix="$">$0B</div>
+          <div class="stat-cell-sub"><span class="tag tag-verified" data-tip="PYMNTS / Sacra reported">Verified</span></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-cell-label">2028 Forecast</div>
+          <div class="stat-cell-val" data-count="70" data-suffix="B" data-prefix="$">$0B</div>
+          <div class="stat-cell-sub"><span class="tag tag-assumption" data-tip="Company forecast — modeled, not audited">Modeled</span></div>
+        </div>
+      </div>
+
+      <h3>Funding history</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Round</th><th>Date</th><th>Raised</th><th>Post-Money</th><th>Quality</th></tr></thead>
+          <tbody>
+            <tr><td>Series E</td><td>Mar 2025</td><td>$3.5B</td><td>$61.5B</td><td><span class="tag tag-verified" data-tip="Anthropic press release">Verified</span></td></tr>
+            <tr><td>Series F</td><td>Sep 2025</td><td>$13B</td><td>$183B</td><td><span class="tag tag-verified" data-tip="CNBC / TechCrunch">Verified</span></td></tr>
+            <tr><td>Series G</td><td>Feb 2026</td><td>$30B</td><td>$380B</td><td><span class="tag tag-verified" data-tip="Filed and announced">Verified</span></td></tr>
+            <tr><td>Reported</td><td>Apr/May 2026</td><td>~$50B</td><td>~$900B</td><td><span class="tag tag-unverified" data-tip="In discussion — unconfirmed">Unverified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Key investors and partners</h3>
+      <ul>
+        <li><strong>Amazon</strong> — Up to $33B committed. AWS is Anthropic's primary cloud and training partner. $100B+ AWS spend committed over 10 years.</li>
+        <li><strong>Google</strong> — Up to $40B committed (April 2026), on top of prior $3B+ invested.</li>
+        <li><strong>Other</strong> — Sequoia, Spark, Founders Fund, Fidelity, BlackRock, Blackstone, JPMorgan, TPG, Temasek.</li>
+        <li><strong>Customers</strong> — Deloitte (470K employees), Snowflake ($200M deal), Accenture, 300K+ business customers.</li>
+      </ul>
+
+      <div class="sparring">
+        <div class="sparring-label">Sparring partner check</div>
+        <div class="sparring-text">"The biggest risk underweighted: model commoditization. If token prices keep falling 50–80% per year, revenue growth requires exponential volume to offset price erosion."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 LIQUIDITY ===== -->
+<section class="section" id="liquidity">
+  <div class="section-head">
+    <div class="section-eyebrow">03 — Liquidity</div>
+    <h2 class="section-title">What "access" actually <em>means</em>.</h2>
+  </div>
+  <div class="section-body">
+    <div class="section-body-aside">And what it does not mean</div>
+    <div class="section-body-main">
+      <div class="note">
+        <div class="note-label">Critical misconception — correct this first</div>
+        <div class="note-text"><strong>Purchasing at IPO through Fidelity does not mean you can sell whenever you want.</strong> Pre-IPO shares carry indefinite illiquidity until an IPO occurs — and even then, retail IPO allocations through Fidelity are subject to a 25-day holding restriction plus a 90–180 day full lock-up post-pricing. This is closer to a private equity commitment than a stock purchase.</div>
+      </div>
+
+      <h3>Timeline to freely tradeable shares</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pathway</th><th>Entry</th><th>IPO Target</th><th>Lock-Up</th><th>Tradeable</th></tr></thead>
+          <tbody>
+            <tr><td>Pre-IPO secondary</td><td>Now ($380–900B)</td><td>Oct 2026</td><td>180d post-IPO</td><td>Mid-2027</td></tr>
+            <tr><td>Fidelity IPO</td><td>IPO date</td><td>Oct 2026</td><td>25d + 90–180d</td><td>Early-mid 2027</td></tr>
+            <tr><td>ARKVX</td><td>Now</td><td>N/A</td><td>Quarterly</td><td>Structural illiquidity</td></tr>
+            <tr><td>DXYZ</td><td>NYSE</td><td>N/A</td><td>None</td><td>Immediate (NAV premium)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">Bottom line on liquidity</div>
+        <div class="callout-text">A pre-IPO investor doesn't access freely tradeable shares until approximately mid-2027 — roughly 12–18 months from today. At <span class="dyn-age">69</span>, on fixed income, this must be understood, not assumed away.</div>
+      </div>
+
+      <div class="sparring">
+        <div class="sparring-label">Sparring partner check</div>
+        <div class="sparring-text">"If the rumored $900B round closes within two weeks, an IPO could accelerate — bringing tradeable shares as early as Q4 2026."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 VALUATION (interactive scenarios) ===== -->
+<section class="section" id="valuation">
+  <div class="section-head">
+    <div class="section-eyebrow">04 — Valuation</div>
+    <h2 class="section-title">What you are <em>paying</em>, what you might <em>get back</em>.</h2>
+  </div>
+  <div class="section-body">
+    <div class="section-body-aside">Click a scenario to expand assumptions</div>
+    <div class="section-body-main">
+      <h3>Variant perception</h3>
+      <div class="two-col">
+        <div class="two-col-cell">
+          <div class="two-col-label">What the market has right</div>
+          <ul>
+            <li>Revenue growth velocity is unprecedented.</li>
+            <li>Enterprise moat via safety positioning is real.</li>
+            <li>Amazon and Google's structural dependence creates a floor.</li>
+            <li>$70B 2028 projection makes $380B look cheap forward.</li>
+          </ul>
+        </div>
+        <div class="two-col-cell">
+          <div class="two-col-label">What the market may have wrong</div>
+          <ul>
+            <li>Token pricing falling 50–80% per year.</li>
+            <li>Amazon and Google are investors AND competitors.</li>
+            <li>No audited financials public.</li>
+            <li>At $900B, valued near Walmart with burn and no profits.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Return scenarios on $<span class="dyn-position">50,000</span></h3>
+      <p style="font-size:15px; color:var(--muted);">Live-modeled from your inputs above. Returns adjust based on entry valuation. Click any scenario to see assumptions.</p>
+
+      <div class="scenario-grid" id="scenarios">
+        <div class="scenario" data-scenario="bear">
+          <div class="scenario-label">Bear</div>
+          <div class="scenario-val">$<span class="sc-val">15K–30K</span></div>
+          <div class="scenario-return"><span class="sc-return">–40% to –70%</span> on $<span class="dyn-position">50,000</span></div>
+          <div class="scenario-rows">
+            <div class="scenario-row"><span class="scenario-row-label">IPO valuation</span><span class="scenario-row-val">$150–250B</span></div>
+            <div class="scenario-row"><span class="scenario-row-label">Liquidity</span><span class="scenario-row-val">2028+</span></div>
+            <div class="scenario-row"><span class="scenario-row-label">2028 revenue</span><span class="scenario-row-val">$20–35B</span></div>
+          </div>
+          <div class="scenario-assumption">Token pricing collapse compresses growth. OpenAI or Google win enterprise share. IPO delayed amid market downturn. Multiple compresses to 6–8×.</div>
+        </div>
+        <div class="scenario active" data-scenario="base">
+          <div class="scenario-label">Base</div>
+          <div class="scenario-val">$<span class="sc-val">55K–85K</span></div>
+          <div class="scenario-return"><span class="sc-return">+10% to +70%</span> on $<span class="dyn-position">50,000</span></div>
+          <div class="scenario-rows">
+            <div class="scenario-row"><span class="scenario-row-label">IPO valuation</span><span class="scenario-row-val">$400–600B</span></div>
+            <div class="scenario-row"><span class="scenario-row-label">Liquidity</span><span class="scenario-row-val">Mid-2027</span></div>
+            <div class="scenario-row"><span class="scenario-row-label">2028 revenue</span><span class="scenario-row-val">$50–65B</span></div>
+          </div>
+          <div class="scenario-assumption">IPO October 2026 at modest premium. Revenue grows toward $70B with deceleration. 13–18× forward at IPO. Lock-up expires early 2027.</div>
+        </div>
+        <div class="scenario" data-scenario="bull">
+          <div class="scenario-label">Bull</div>
+          <div class="scenario-val">$<span class="sc-val">150K–300K</span></div>
+          <div class="scenario-return"><span class="sc-return">+200% to +500%</span> on $<span class="dyn-position">50,000</span></div>
+          <div class="scenario-rows">
+            <div class="scenario-row"><span class="scenario-row-label">IPO valuation</span><span class="scenario-row-val">$1T–2T</span></div>
+            <div class="scenario-row"><span class="scenario-row-label">Liquidity</span><span class="scenario-row-val">Late 2026–27</span></div>
+            <div class="scenario-row"><span class="scenario-row-label">2028 revenue</span><span class="scenario-row-val">$70B+</span></div>
+          </div>
+          <div class="scenario-assumption">Revenue hits $70B 2028. AGI narrative drives 30–50× multiple. Anthropic captures 30%+ of AI infra.</div>
+        </div>
+      </div>
+
+      <div class="sparring">
+        <div class="sparring-label">Sparring partner check</div>
+        <div class="sparring-text">"At $900B entry with a $500–600B IPO, even the 'base case' becomes a loss. The average expectation flips negative."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 RISKS — filterable ===== -->
+<section class="section" id="risks">
+  <div class="section-head">
+    <div class="section-eyebrow">05 — Risk</div>
+    <h2 class="section-title">Every risk, <em>severity-rated</em>.</h2>
+  </div>
+  <div class="section-body">
+    <div class="section-body-aside">Filter by severity</div>
+    <div class="section-body-main">
+      <div class="filter-bar">
+        <span class="filter-label">Filter</span>
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="high">●●● High</button>
+        <button class="filter-pill" data-filter="med">●●○ Medium</button>
+        <button class="filter-pill" data-filter="low">●○○ Low</button>
+      </div>
+
+      <div class="card-grid" id="risks-grid">
+        <div class="card" data-sev="high">
+          <div class="card-head"><div class="card-name">Illiquidity</div><div class="severity sev-high">High</div></div>
+          <div class="card-likelihood">Likelihood: Certain (structural)</div>
+          <div class="card-desc">Pre-IPO shares have no exit until Anthropic goes public. At <span class="dyn-age">69</span>, a 12–24 month capital lockup on $<span class="dyn-position">50,000</span> is real and must be planned for.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Confirm pension covers all living costs. Size so this position frozen 24 months has zero impact.</div>
+        </div>
+        <div class="card" data-sev="high">
+          <div class="card-head"><div class="card-name">Valuation compression</div><div class="severity sev-high">High</div></div>
+          <div class="card-likelihood">Likelihood: Moderate — elevated at $900B</div>
+          <div class="card-desc">Buying near peak private valuation means the IPO must maintain that multiple for returns to materialize. High-profile tech IPOs frequently trade below their last private round in the first 6–12 months.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Wait for Fidelity IPO allocation. IPO pricing is set at modest discount.</div>
+        </div>
+        <div class="card" data-sev="high">
+          <div class="card-head"><div class="card-name">Concentration</div><div class="severity sev-high">High</div></div>
+          <div class="card-likelihood">Likelihood: Certain — already present</div>
+          <div class="card-desc">Portfolio already holds NVDA, AMZN, AAPL, FDGRX, FXAIX. Adding Anthropic is not diversification — it's amplification.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Reduce NVDA or TSLA to fund the bet. Frame as replacing, not adding.</div>
+        </div>
+        <div class="card" data-sev="med">
+          <div class="card-head"><div class="card-name">Regulatory / AI policy</div><div class="severity sev-med">Medium</div></div>
+          <div class="card-likelihood">Likelihood: Low near-term; material 3–5y</div>
+          <div class="card-desc">Comprehensive AI regulation could constrain deployment, mandate compute limits, or create liability frameworks.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Anthropic's Constitutional AI safety positioning is partially a hedge.</div>
+        </div>
+        <div class="card" data-sev="med">
+          <div class="card-head"><div class="card-name">Technology disruption</div><div class="severity sev-med">Medium</div></div>
+          <div class="card-likelihood">Likelihood: Moderate — already occurring</div>
+          <div class="card-desc">Open-source Llama and falling token prices mean models commoditize faster than projected.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Monitor gross margin quarterly. Above 60%: moat holds.</div>
+        </div>
+        <div class="card" data-sev="med">
+          <div class="card-head"><div class="card-name">Tax (IRA / UBTI)</div><div class="severity sev-med">Medium</div></div>
+          <div class="card-likelihood">Likelihood: Low for IPO; High for private placement in IRA</div>
+          <div class="card-desc">Private placements in IRAs can generate Unrelated Business Taxable Income inside a tax-advantaged account.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Use taxable brokerage. Consult a CPA before any IRA placement.</div>
+        </div>
+        <div class="card" data-sev="med">
+          <div class="card-head"><div class="card-name">Behavioral / narrative</div><div class="severity sev-med">Medium</div></div>
+          <div class="card-likelihood">Likelihood: High when "brand" drives thesis</div>
+          <div class="card-desc">Investing because Anthropic is a recognized AI leader rather than for a valuation thesis is narrative anchoring.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Write down the multiple paid, revenue that justifies it, price at which it becomes unattractive.</div>
+        </div>
+        <div class="card" data-sev="low">
+          <div class="card-head"><div class="card-name">Income</div><div class="severity sev-low">Low</div></div>
+          <div class="card-likelihood">Likelihood: Low at <span class="dyn-pct">2.5</span>% sizing</div>
+          <div class="card-desc">A fixed-income retiree taking an illiquid position risks needing capital during lock-up. At current sizing with pension income, manageable.</div>
+          <div class="card-mitigation"><strong>Mitigation —</strong> Confirm 12-month emergency fund is intact and separate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOTTOM ===== -->
+<section class="section" id="bottom">
+  <div class="section-head">
+    <div class="section-eyebrow">06 — Verdict</div>
+    <h2 class="section-title">Bottom line.</h2>
+  </div>
+  <div class="section-body">
+    <div class="section-body-aside">Structured view — not a hard yes or no</div>
+    <div class="section-body-main">
+      <div class="bottom-grid">
+        <div class="bottom-cell">
+          <div class="bottom-label">If proceeding</div>
+          <h4>Discipline matters more than conviction.</h4>
+          <ul>
+            <li><strong>Pathway —</strong> Register for Fidelity IPO allocation when S-1 files.</li>
+            <li><strong>Account —</strong> Taxable brokerage, not IRA. Avoids UBTI.</li>
+            <li><strong>Sizing —</strong> Cap at $<span class="dyn-position">50,000</span> — <span class="dyn-pct">2.5</span>% of portfolio.</li>
+            <li><strong>Confirm —</strong> Capital not needed 24 months. Emergency fund intact.</li>
+            <li><strong>Interim —</strong> Allocate a portion to ARKVX while waiting.</li>
+          </ul>
+        </div>
+        <div class="bottom-cell">
+          <div class="bottom-label">If declining</div>
+          <h4>You already own the upside.</h4>
+          <ul>
+            <li><strong>AMZN already gives Anthropic exposure</strong> — major investor, no illiquidity, full daily liquidity.</li>
+            <li><strong>ARKVX —</strong> diversified private-tech exposure with quarterly liquidity.</li>
+            <li><strong>NVDA —</strong> the purest AI compute beneficiary.</li>
+            <li><strong>The AI thesis is fully accessible</strong> without direct exposure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">The critical condition</div>
+        <div class="callout-text">If Anthropic prices at $250–350B (a down-round), it becomes a genuine entry discount. If it prices at or above $380B — or worse, $900B — risk-reward turns structurally unfavorable. <em>Watch the S-1. Price matters more than story.</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-label">Important Disclosures</div>
+    <p>This report is informational only and does not constitute investment advice. All projections are modeled assumptions, not guarantees. Private market investments carry substantial risk including total loss of capital. Consult a registered investment advisor, CPA, and estate attorney before proceeding.</p>
+    <p style="margin-top: 24px;">Prepared May 2026 · Private Client Research · Confidential</p>
+  </div>
+</footer>
+
+<script>
+// ============ STATE ============
+const state = {
+  position: 50000,
+  portfolio: 2000000,
+  entry: 380,
+  age: 69,
+};
+
+// ============ THEME TOGGLE ============
+const themeToggle = document.getElementById('themeToggle');
+const stored = localStorage.getItem('anth-theme');
+if (stored === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+themeToggle.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'cream' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('anth-theme', next);
+  themeToggle.textContent = next === 'dark' ? '◑' : '◐';
+});
+themeToggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '◑' : '◐';
+
+// ============ READING PROGRESS ============
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+}, { passive: true });
+
+// ============ NAV ACTIVE STATE ============
+const navAnchors = document.querySelectorAll('.nav-links a[data-target]');
+const sections = [...document.querySelectorAll('section[id]')];
+function updateNav() {
+  const y = window.scrollY + 120;
+  let active = sections[0]?.id;
+  for (const s of sections) {
+    if (s.offsetTop <= y) active = s.id;
+  }
+  navAnchors.forEach(a => a.classList.toggle('active', a.dataset.target === active));
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ============ FORMATTERS ============
+const fmtMoney = n => n.toLocaleString('en-US');
+const fmtM = n => (n / 1_000_000).toFixed(1);
+const fmtPct = (n, d=1) => n.toFixed(d);
+
+// ============ CALCULATOR ============
+const positionSlider = document.getElementById('positionSlider');
+const portfolioSlider = document.getElementById('portfolioSlider');
+const ageSlider = document.getElementById('ageSlider');
+const entryToggle = document.getElementById('entryToggle');
+
+function recompute() {
+  // hero amount
+  document.getElementById('heroAmount').textContent = fmtMoney(state.position);
+  document.getElementById('positionVal').textContent = fmtMoney(state.position);
+  document.getElementById('portfolioVal').textContent = fmtM(state.portfolio);
+  document.getElementById('entryVal').textContent = state.entry;
+  document.getElementById('ageVal').textContent = state.age;
+
+  const pct = (state.position / state.portfolio) * 100;
+  document.getElementById('positionPct').textContent = fmtPct(pct, pct < 1 ? 2 : 1) + '%';
+  document.getElementById('bondsRec').textContent = state.age;
+
+  // dynamic spans
+  document.querySelectorAll('.dyn-position').forEach(e => e.textContent = fmtMoney(state.position));
+  document.querySelectorAll('.dyn-portfolio').forEach(e => e.textContent = fmtM(state.portfolio));
+  document.querySelectorAll('.dyn-entry').forEach(e => e.textContent = state.entry);
+  document.querySelectorAll('.dyn-age').forEach(e => e.textContent = state.age);
+  document.querySelectorAll('.dyn-pct').forEach(e => e.textContent = fmtPct(pct, pct < 1 ? 2 : 1));
+
+  // scenarios — entry-adjusted
+  const entryAdj = state.entry === 380 ? 1 : 0.42;
+  const scenarios = {
+    bear: { lo: -0.7, hi: -0.4 },
+    base: { lo: 0.1, hi: 0.7 },
+    bull: { lo: 2.0, hi: 5.0 }
+  };
+  for (const key in scenarios) {
+    const s = scenarios[key];
+    const lo = s.lo * entryAdj - (entryAdj < 1 ? 0.58 : 0);
+    const hi = s.hi * entryAdj - (entryAdj < 1 ? 0.58 : 0);
+    const valLo = state.position * (1 + lo);
+    const valHi = state.position * (1 + hi);
+    const card = document.querySelector(`.scenario[data-scenario="${key}"]`);
+    if (card) {
+      const fmtK = v => v >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : '$' + Math.round(v/1000) + 'K';
+      card.querySelector('.sc-val').textContent = fmtK(valLo) + '–' + fmtK(valHi);
+      const pctFmt = v => (v*100).toFixed(0) + '%';
+      const sign = v => v > 0 ? '+' : '';
+      card.querySelector('.sc-return').textContent = sign(lo) + pctFmt(lo) + ' to ' + sign(hi) + pctFmt(hi);
+    }
+  }
+}
+
+positionSlider.addEventListener('input', e => { state.position = +e.target.value; recompute(); });
+portfolioSlider.addEventListener('input', e => { state.portfolio = +e.target.value; recompute(); });
+ageSlider.addEventListener('input', e => { state.age = +e.target.value; recompute(); });
+entryToggle.addEventListener('click', e => {
+  const btn = e.target.closest('.toggle-btn');
+  if (!btn) return;
+  entryToggle.querySelectorAll('.toggle-btn').forEach(b => b.classList.toggle('active', b === btn));
+  state.entry = +btn.dataset.val;
+  recompute();
+});
+
+recompute();
+
+// ============ SCENARIO ACTIVE ============
+document.querySelectorAll('.scenario').forEach(s => {
+  s.addEventListener('click', () => {
+    document.querySelectorAll('.scenario').forEach(x => x.classList.toggle('active', x === s));
+  });
+});
+
+// ============ SPARRING TOGGLES ============
+document.querySelectorAll('.sparring').forEach(s => {
+  s.addEventListener('click', () => s.classList.toggle('open'));
+});
+
+// ============ RISK FILTER ============
+const filterPills = document.querySelectorAll('.filter-pill');
+filterPills.forEach(p => {
+  p.addEventListener('click', () => {
+    filterPills.forEach(x => x.classList.toggle('active', x === p));
+    const f = p.dataset.filter;
+    document.querySelectorAll('#risks-grid .card').forEach(c => {
+      c.classList.toggle('dimmed', f !== 'all' && c.dataset.sev !== f);
+    });
+  });
+});
+
+// ============ COUNTER ANIMATION ============
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
+    const target = parseFloat(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const dur = 1100;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const v = target * eased;
+      el.textContent = prefix + (target >= 10 ? Math.round(v) : v.toFixed(1)) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = prefix + target + suffix;
+    };
+    requestAnimationFrame(tick);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+// ============ REVEAL ON SCROLL ============
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.section, .callout, .note').forEach(el => {
+  el.classList.add('reveal');
+  revealObs.observe(el);
+});
+
+// ============ SMOOTH SCROLL NAV ============
+navAnchors.forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href.length > 1) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
